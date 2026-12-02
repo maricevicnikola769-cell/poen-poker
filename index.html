@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#052018">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Poen Poker">
+<title>Poen Poker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt-1:#0c5a3f;
+    --felt-2:#073a29;
+    --felt-3:#052018;
+    --rail-1:#241a14;
+    --rail-2:#120d0a;
+    --gold:#f0c35e;
+    --gold-bright:#ffe08a;
+    --gold-dim:#a9812f;
+    --gold-deep:#8a6422;
+    --cream:#f8f1df;
+    --ink:#171310;
+    --red:#e2484b;
+    --red-dim:#8f2b2e;
+    --green-chip:#1fae6a;
+    --blue-chip:#3f8ef2;
+    --card-bg:#fffdf6;
+    --card-line:#e4d7ac;
+    --shadow:rgba(0,0,0,.5);
+    --glass:rgba(255,255,255,.055);
+    --glass-line:rgba(240,195,94,.28);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;overflow:hidden;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:
+      radial-gradient(ellipse 120% 60% at 50% -8%, #1d7a56 0%, transparent 60%),
+      radial-gradient(ellipse 140% 90% at 50% 110%, #031510 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 42%, var(--felt-1) 0%, var(--felt-2) 60%, var(--felt-3) 100%);
+    background-color:var(--felt-3);
+    color:var(--cream);
+    font-family:'Work Sans',sans-serif;
+    min-height:100vh;min-height:100dvh;
+    padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+    touch-action:manipulation;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.015) 0 2px, transparent 2px 5px);
+    mix-blend-mode:overlay;
+    opacity:.5;
+  }
+  .wrap{max-width:640px;margin:0 auto;position:relative;z-index:1;}
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:800;
+    font-size:clamp(22px,6vw,30px);
+    letter-spacing:.3px;
+    margin:0 0 2px;
+    background:linear-gradient(180deg,var(--gold-bright) 0%,var(--gold) 55%,var(--gold-deep) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 2px 0 rgba(0,0,0,.25), 0 8px 22px rgba(0,0,0,.45);
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.08));
+  }
+  .subtitle{
+    font-size:clamp(12.5px,3.2vw,14px);
+    color:#cdeadd;
+    margin:0 0 20px;
+    border-left:2.5px solid var(--gold-dim);
+    padding-left:10px;
+    line-height:1.4;
+    opacity:.9;
+  }
+  .panel{
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 40%, rgba(0,0,0,.04)),
+      var(--glass);
+    border:1px solid var(--glass-line);
+    border-radius:18px;
+    padding:18px 16px 20px;
+    margin-bottom:14px;
+    box-shadow:0 14px 34px var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    position:relative;
+    animation:panelIn .32s cubic-bezier(.22,.85,.3,1.05) both;
+  }
+  @keyframes panelIn{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .panel h2{
+    font-family:'Fraunces',serif;
+    font-size:clamp(17.5px,4.5vw,20.5px);
+    margin:0 0 12px;
+    color:var(--gold-bright);
+    font-weight:700;
+    line-height:1.3;
+    letter-spacing:.2px;
+  }
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .between{justify-content:space-between;}
+
+  button{
+    font-family:'Work Sans',sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    letter-spacing:.3px;
+    border:none;
+    border-radius:12px;
+    padding:13px 18px;
+    min-height:50px;
+    width:100%;
+    cursor:pointer;
+    background:linear-gradient(180deg,var(--gold-bright) 0%, var(--gold) 45%, var(--gold-deep) 100%);
+    color:#2a1d04;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 -2px 0 rgba(0,0,0,.18) inset, 0 8px 18px rgba(0,0,0,.4);
+    transition:transform .08s ease, filter .15s ease, box-shadow .15s ease;
+    touch-action:manipulation;
+    position:relative;
+  }
+  button:hover:not(:disabled){filter:brightness(1.07);}
+  button:active:not(:disabled){transform:translateY(1px) scale(.99);filter:brightness(1.1);}
+  button:disabled{
+    background:linear-gradient(180deg,#5e5847,#45402f);
+    color:#a8a08a; cursor:not-allowed; box-shadow:none;
+  }
+  button.ghost{
+    background:rgba(255,255,255,.04);
+    color:var(--cream);
+    border:1.5px solid rgba(244,236,216,.3);
+    box-shadow:none;
+  }
+  button.ghost:hover:not(:disabled){background:rgba(244,236,216,.1); border-color:rgba(244,236,216,.5);}
+  .row > button{width:auto;flex:1 1 auto;}
+
+  .card{
+    width:auto;
+    min-width:30px;
+    max-width:60px;
+    aspect-ratio:5/7;
+    flex:0 1 60px;
+    background:linear-gradient(165deg,#ffffff 0%, var(--card-bg) 45%, #f3ead1 100%);
+    border-radius:9px;
+    border:1px solid var(--card-line);
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 5px 12px rgba(0,0,0,.45);
+    user-select:none;
+    position:relative;
+    touch-action:manipulation;
+    overflow:hidden;
+  }
+  .card.black{color:#19160f;}
+  .card.red{color:var(--red-dim);}
+  .card .corner{position:absolute; display:flex; flex-direction:column; align-items:center; line-height:.95;}
+  .card .corner.tl{top:4px; left:5px;}
+  .card .corner.br{bottom:4px; right:5px; transform:rotate(180deg);}
+  .card .corner .r{font-size:clamp(12.5px,3.6vw,15px);}
+  .card .corner .s{font-size:clamp(11px,3.2vw,13px); margin-top:-1px;}
+  .card .pip{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:clamp(22px,7vw,30px); opacity:.16;
+  }
+  .card.selectable{cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;}
+  .card.selectable:hover{transform:translateY(-5px);}
+  .card.selectable:active{transform:translateY(-2px) scale(.97);}
+  .card.selected{
+    outline:2.5px solid var(--gold);
+    transform:translateY(-9px);
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 10px 20px rgba(0,0,0,.55), 0 0 0 4px rgba(240,195,94,.18);
+  }
+  .card.derived{background:linear-gradient(165deg,#fff6de,#efe1ad 60%,#e6d49a);}
+  .card.derived .pip{opacity:.22;}
+  .card .tag{
+    position:absolute;top:-9px;left:6px;
+    font-family:'Work Sans',sans-serif;
+    font-size:9px;font-weight:700;
+    background:var(--ink);color:var(--gold-bright);
+    padding:2px 6px;border-radius:5px;
+    white-space:nowrap;
+    box-shadow:0 2px 5px rgba(0,0,0,.4);
+    letter-spacing:.2px;
+  }
+  .cardrow{display:flex;gap:7px;flex-wrap:nowrap;margin:8px 0 4px;align-items:flex-start;}
+  .card-slot{flex:0 1 60px;max-width:60px;min-width:30px;text-align:center;}
+  .card-slot .card{flex:none;max-width:none;min-width:0;width:100%;}
+
+  /* face-down card back, used for opponents' concealed cards and the dealing animation */
+  .card-back{
+    background:
+      repeating-linear-gradient(45deg, var(--red-dim) 0 5px, #7a2225 5px 10px);
+    border:1.5px solid rgba(248,241,223,.55);
+    border-radius:4px;
+    box-shadow:0 1px 0 rgba(255,255,255,.15) inset, 0 3px 7px rgba(0,0,0,.5);
+    position:relative;
+  }
+  .card-back::after{
+    content:'♠'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:rgba(248,241,223,.75); font-family:'Fraunces',serif; font-size:60%;
+  }
+
+  .playerhead{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+  .playerhead .nm{font-weight:700;font-size:15px;}
+  .playerhead .you{color:var(--gold-bright);}
+  .score-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px;color:var(--ink);
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+    border-radius:20px;padding:4px 12px 4px 6px;font-weight:700;white-space:nowrap;
+    box-shadow:0 2px 6px rgba(0,0,0,.3);
+  }
+  .score-badge .chip-ico{width:15px;height:15px;flex-shrink:0;}
+  .muted{color:#b9d0c5;font-size:13px;line-height:1.5;}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(240,195,94,.4),transparent);margin:14px 0;}
+
+  .table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;}
+  table.results{width:100%;min-width:340px;border-collapse:collapse;font-size:13.5px;}
+  table.results th,table.results td{
+    text-align:left;padding:10px 8px;border-bottom:1px solid rgba(244,236,216,.12);
+    white-space:nowrap;
+  }
+  table.results tr:last-child td{border-bottom:none;}
+  table.results th{color:var(--gold-bright);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.5px;}
+  .place{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:23px;height:23px;border-radius:50%;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));
+    color:#2a1d04;font-weight:800;font-size:12px;
+    box-shadow:0 2px 5px rgba(0,0,0,.4);
+  }
+  .pts{color:var(--gold-bright);font-weight:700;}
+  .combo-name{font-family:'Fraunces',serif;font-weight:700;font-size:16px;}
+
+  .status-strip{
+    display:flex;gap:8px;font-size:12px;color:#cfe3d8;margin-bottom:14px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;
+  }
+  .status-strip::-webkit-scrollbar{display:none;}
+  .status-strip span{
+    flex:0 0 auto;white-space:nowrap;
+    background:rgba(255,255,255,.06);border:1px solid rgba(240,195,94,.25);
+    border-radius:20px;padding:6px 12px;
+  }
+  .status-strip b{color:var(--gold-bright);}
+
+  .elim{color:var(--red);font-weight:700;}
+  .winner{
+    text-align:center;padding:30px 10px;
+  }
+  .winner .trophy{font-size:52px;display:block;margin-bottom:10px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));}
+  .winner .wname{
+    font-family:'Fraunces',serif;font-size:clamp(25px,7vw,34px);
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    font-weight:800;
+  }
+  footer{text-align:center;font-size:12px;color:#8fae9f;margin-top:26px;}
+  .kontra-note{
+    font-size:13px;color:#f3e3b8;background:rgba(240,195,94,.1);
+    border:1px solid rgba(240,195,94,.3);border-radius:10px;padding:10px 13px;margin:10px 0;
+    line-height:1.45;
+  }
+  .neutral-cards{margin-top:6px;}
+
+  /* ---- Sto (rail + felt, 4 mesta naspramno) ---- */
+  .table-wrap{
+    position:relative;
+    width:min(100%,430px);
+    aspect-ratio:1/1;
+    margin:6px auto 96px;
+  }
+  .table-wrap.tall{aspect-ratio:1/1.16;}
+  .table-rail{
+    position:absolute; inset:2%;
+    border-radius:50%;
+    background:
+      radial-gradient(ellipse at 50% 30%, var(--rail-1) 0%, var(--rail-2) 100%);
+    box-shadow:
+      0 18px 36px rgba(0,0,0,.55),
+      inset 0 2px 4px rgba(255,255,255,.08),
+      inset 0 -6px 14px rgba(0,0,0,.6);
+  }
+  .table-rail::before{
+    content:'';
+    position:absolute; inset:5.5%;
+    border-radius:50%;
+    border:2px solid rgba(240,195,94,.5);
+    box-shadow:0 0 14px rgba(240,195,94,.12);
+  }
+  .table-felt{
+    position:absolute; inset:11.5%;
+    border-radius:50%;
+    background:radial-gradient(ellipse at 50% 34%, #16805a 0%, var(--felt-1) 55%, var(--felt-2) 100%);
+    border:3px solid var(--gold-deep);
+    box-shadow:inset 0 0 40px rgba(0,0,0,.6), inset 0 10px 26px rgba(0,0,0,.4);
+  }
+  .table-felt::after{
+    content:'';
+    position:absolute; inset:14%;
+    border-radius:50%;
+    border:1px dashed rgba(240,195,94,.22);
+    pointer-events:none;
+  }
+  .table-center-label{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;color:var(--gold-bright);
+    font-size:11px;letter-spacing:.4px;line-height:1.5;
+    width:58%;
+    background:rgba(6,30,22,.55);
+    border:1px solid rgba(240,195,94,.3);
+    border-radius:12px;
+    padding:9px 10px;
+    box-shadow:0 6px 16px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter:blur(2px);
+  }
+  .center-neutral-caption{margin-top:6px;font-size:9.5px;opacity:.85;letter-spacing:.3px;}
+  .center-neutral-cards{display:flex;justify-content:center;gap:3px;margin-top:4px;flex-wrap:wrap;}
+  .center-neutral-cards .mc{
+    width:33px;height:45px;border-radius:6px;flex-shrink:0;
+    background:linear-gradient(165deg,#ffffff 0%, var(--card-bg) 55%, #f3ead1 100%);
+    border:1.5px solid var(--card-line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:700;line-height:1;
+    box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 3px 7px rgba(0,0,0,.4);
+  }
+  .center-neutral-cards .mc .r{font-size:15px;}
+  .center-neutral-cards .mc .s{font-size:13.5px;margin-top:1px;}
+  .center-neutral-cards .mc.red{color:var(--red-dim);}
+  .center-neutral-cards .mc.black{color:#19160f;}
+  .seat{
+    position:absolute;width:76px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
+    transition:opacity .3s ease;
+    z-index:2;
+  }
+  .seat.bottom{top:calc(100% - 70px);left:50%;transform:translateX(-50%);}
+  .seat.top{top:0%;left:50%;transform:translateX(-50%);}
+  .seat.left{left:9%;top:calc(50% - 35px);}
+  .seat.right{right:9%;top:calc(50% - 35px);}
+  .seat.eliminated{opacity:.3;filter:grayscale(1);}
+  .seat.tappable{cursor:pointer;}
+  .seat.tappable .avatar{animation:seatPulse 1.1s ease-in-out infinite;}
+  @keyframes seatPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(240,195,94,.55), 0 3px 8px rgba(0,0,0,.45);}
+    50%{box-shadow:0 0 0 10px rgba(240,195,94,0), 0 3px 8px rgba(0,0,0,.45);}
+  }
+  .seat .avatar{
+    width:40px;height:40px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold) 55%, var(--gold-deep) 100%);
+    color:#2a1d04;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:800;font-size:17px;
+    border:2.5px solid var(--cream);box-shadow:0 4px 10px rgba(0,0,0,.5);
+    position:relative;
+  }
+  .seat.you .avatar{background:radial-gradient(circle at 35% 30%, #ffffff, var(--cream) 60%, #ddd0ac 100%);}
+  .seat.active-turn .avatar{box-shadow:0 0 0 4px rgba(240,195,94,.5), 0 4px 10px rgba(0,0,0,.5);}
+  .seat .sname{font-size:11.5px;font-weight:700;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.6);}
+  .seat .sscore{font-size:10.5px;color:var(--gold-bright);font-weight:600;}
+  .seat .backs{display:flex;flex-wrap:nowrap;justify-content:center;gap:1px;max-width:none;}
+  .seat .backs .cb{
+    width:15px;height:21px;border-radius:3px;
+    background:repeating-linear-gradient(45deg, var(--red-dim) 0 3px, #7a2225 3px 6px);
+    border:1px solid rgba(248,241,223,.5);
+    box-shadow:0 2px 4px rgba(0,0,0,.4);
+  }
+  .seat .backs .mc{
+    width:28px;height:39px;border-radius:4px;
+    background:linear-gradient(165deg,#ffffff 0%, var(--card-bg) 55%, #f3ead1 100%);
+    border:1px solid var(--card-line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:700;line-height:1;
+    box-shadow:0 2px 4px rgba(0,0,0,.4);
+    overflow:hidden;
+  }
+  .seat .backs .mc .r{font-size:13px;}
+  .seat .backs .mc .s{font-size:11px;margin-top:1px;}
+  .seat:not(.you) .backs .mc{width:18px;height:26px;border-radius:3px;border-width:1.2px;flex-shrink:0;}
+  .seat:not(.you) .backs .mc .r{font-size:10.5px;}
+  .seat:not(.you) .backs .mc .s{font-size:9px;margin-top:0;}
+  .seat:not(.you) .backs > *+*{margin-left:-8px;}
+  .seat:not(.you) .backs.rev > *+*{margin-left:-6px;}
+  .seat:not(.you) .backs .mc.incoming{border-width:1px;}
+  .seat:not(.you) .backs .mc.incoming::after{width:9px;height:9px;top:0;right:0;font-size:6.5px;line-height:9px;}
+  .seat .backs.rev{gap:3px;}
+  .seat .backs.rev .mc{width:33px;height:45px;border-radius:6px;border-width:1.5px;}
+  .seat .backs.rev .mc .r{font-size:15px;}
+  .seat .backs.rev .mc .s{font-size:13.5px;margin-top:1px;}
+  .seat .backs.rev .mc.incoming::after{width:13px;height:13px;font-size:9px;line-height:13px;}
+  .seat .backs .mc.red{color:var(--red-dim);}
+  .seat .backs .mc.black{color:#19160f;}
+  /* Human's own seat: own cards shown face-up and enlarged for easy reading,
+     kept to a single row (not wrapped) so it grows sideways, not up into the table center */
+  .seat.you{width:270px;}
+  .seat.you .backs{max-width:264px;gap:3px;flex-wrap:nowrap;}
+  .seat.you .backs .mc{
+    width:33px;height:45px;flex-shrink:0;
+    border-radius:6px;border-width:1.5px;
+    box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 3px 7px rgba(0,0,0,.4);
+  }
+  .seat.you .backs .mc .r{font-size:15px;}
+  .seat.you .backs .mc .s{font-size:13.5px;margin-top:1px;}
+  .seat.you .backs .mc.selectable{cursor:pointer;touch-action:manipulation;transition:transform .12s ease, box-shadow .12s ease;}
+  .seat.you .backs .mc.assigned{opacity:.4;cursor:default;}
+  .seat.you .backs .mc.selected{
+    outline:2px solid var(--gold);
+    transform:translateY(-6px);
+    box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 7px 14px rgba(0,0,0,.5), 0 0 0 3px rgba(240,195,94,.18);
+  }
+  /* A kontra card someone already placed in your field before your own turn —
+     shown appended at your seat instead of a separate panel, visually tagged
+     so it's clearly not part of the hand you can still give away. */
+  .seat .backs .mc.incoming{
+    background:linear-gradient(165deg,#fff6de,#efe1ad 60%,#e6d49a);
+    border:1.5px dashed var(--gold-deep);
+    position:relative;
+  }
+  .seat .backs .mc.incoming::after{
+    content:'K';position:absolute;top:0;right:0;width:9px;height:9px;border-radius:50%;
+    background:var(--gold-deep);color:#fff;font:700 6px/9px sans-serif;text-align:center;
+  }
+  .seat-actions{display:flex;flex-direction:column;align-items:center;gap:7px;margin:10px auto 16px;max-width:360px;}
+  .seat-actions .arow{display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap;}
+  .seat-actions button{width:auto;min-width:0;padding:9px 16px;font-size:13.5px;margin:0;}
+  .seat-actions .aamt{min-width:48px;text-align:center;font-weight:700;font-size:18px;color:var(--gold);}
+  .seat-actions .anote{font-size:12px;color:var(--gold-bright);opacity:.9;text-align:center;}
+  /* ---- Moderan izgled aplikacije: gornja traka + donja kartica sa akcijama ---- */
+  .appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:0 0 4px;padding:8px 6px 8px 14px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+    border:1px solid var(--glass-line);box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+  .appbar-title{font-family:'Fraunces',serif;font-weight:800;font-size:19px;letter-spacing:.3px;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold) 60%,var(--gold-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .appbar-pill{font-size:11.5px;font-weight:600;color:var(--gold-bright);padding:6px 11px;border-radius:999px;
+    background:rgba(0,0,0,.32);border:1px solid rgba(240,195,94,.3);letter-spacing:.2px;margin-right:44px;white-space:nowrap;}
+  .seat-actions{padding:10px 12px 12px;border-radius:24px 24px 18px 18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
+    border:1px solid var(--glass-line);box-shadow:0 -6px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.1);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);width:100%;}
+  .seat-actions button{border-radius:14px;}
+  .table-wrap.revw{margin-bottom:175px;}
+  .table-wrap.selw{margin-bottom:150px;}
+  .kontra-legend{
+    text-align:center;font-size:11px;color:var(--gold-bright);opacity:.85;margin:-4px 0 10px;
+  }
+  .kontra-legend i{
+    display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:5px;border-radius:2px;
+    background:#efe1ad;border:1.5px dashed var(--gold-deep);
+  }
+  .seat .badge-place{
+    position:absolute;top:-6px;right:-6px;width:19px;height:19px;border-radius:50%;
+    background:var(--ink);color:var(--gold-bright);font-size:10px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;border:1.5px solid var(--gold);
+    box-shadow:0 2px 5px rgba(0,0,0,.5);
+  }
+  .seat .combo-tag{
+    font-size:9.5px;color:#f3e3b8;background:rgba(0,0,0,.45);
+    padding:2px 7px;border-radius:9px;margin-top:1px;line-height:1.3;
+    border:1px solid rgba(240,195,94,.2);
+  }
+  .seat.top .seat-chip{position:absolute;top:8px;left:calc(50% + 28px);margin-top:0;white-space:nowrap;}
+  .seat-chip{
+    display:flex; align-items:center; gap:4px;
+    font-size:10.5px; font-weight:700; color:var(--gold-bright);
+    background:rgba(5,25,18,.7); border:1px solid rgba(240,195,94,.35);
+    border-radius:20px; padding:2px 8px 2px 3px;
+    margin-top:2px;
+    box-shadow:0 3px 8px rgba(0,0,0,.4);
+    animation:chipPop .22s ease both;
+  }
+  @keyframes chipPop{ from{opacity:0; transform:scale(.6);} to{opacity:1; transform:scale(1);} }
+  .chip-ico{width:16px;height:16px;flex-shrink:0;display:block;}
+
+  .flying-card{
+    position:absolute;width:23px;height:32px;margin-left:-11.5px;margin-top:-16px;
+    border-radius:4px;
+    opacity:0; transform:translate(0,0) scale(.5);
+    transition:transform .38s cubic-bezier(.22,.85,.3,1.05), opacity .16s ease;
+    pointer-events:none; z-index:5;
+  }
+  .dealing-msg{text-align:center;margin:-8px 0 18px;letter-spacing:.3px;}
+
+  @media (min-width:600px){
+    .table-wrap{width:clamp(300px,50vw,360px);}
+    body{padding-top:32px;}
+    .cardrow{gap:10px;}
+    .panel{padding:24px 26px 26px;}
+  }
+  @media (hover:none){
+    .card.selectable:hover{transform:none;}
+    button:hover:not(:disabled){filter:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ============ DATA ============ */
+const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','D','K'];
+const SUITS = ['♠','♥','♦','♣'];
+const RED_SUITS = ['♥','♦'];
+const INDIV_VAL = {A:1,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,J:11,D:12,K:13};
+const COMBO_VAL = {'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,J:11,D:12,K:13,A:14};
+
+const TYPE_ORDER = ['Visoka karta','Jedan par','Dva para','Triling','Kenta','Fleš','Ful','Poker','Fleš skala','Rojal fleš'];
+const POINTS = {
+  'Rojal fleš':   [1000, 0,   0,   0],
+  'Fleš skala':   [600, 550, 540, 530],
+  'Poker':        [400, 350, 340, 330],
+  'Ful':          [280, 250, 240, 230],
+  'Fleš':         [190, 160, 150, 140],
+  'Kenta':        [100, 90,  80,  70],
+  'Triling':      [50,  45,  40,  35],
+  'Dva para':     [25,  20,  19,  18],
+  'Jedan par':    [15,  14,  13,  12],
+  'Visoka karta': [8,   6,   5,   4]
+};
+
+const NAMES = ['Vi', 'Nemanja', 'Ana', 'Boris'];
+
+/* ============ STATE ============ */
+let S = null;
+
+function freshGame(){
+  return {
+    players: NAMES.map((n,i)=>({
+      id:i, name:n, isHuman:i===0, active:true,
+      total:0, roundTokens:0
+    })),
+    round:1, dealInRound:1, dealsInRound:16, dealPhase:'collect', dealCounter:0,
+    stakes:{}, pot:0,
+    screen:'intro',
+    dealState:null // populated per-deal
+  };
+}
+
+/* ============ DECK / DEAL HELPERS ============ */
+function buildDeck(){
+  const deck=[];
+  RANKS.forEach(r=> SUITS.forEach(s=>{
+    deck.push({rank:r, suit:s, indiv:INDIV_VAL[r], combo:COMBO_VAL[r], id:r+s});
+  }));
+  return deck;
+}
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function activePlayers(){ return S.players.filter(p=>p.active); }
+
+/* Start a new deal: deals 6 cards to each active player (7 in round 1, since
+   that round always has all 4 players), plus a neutral field if 2 left */
+function startDeal(){
+  const active = activePlayers();
+  const activeIds = active.map(p=>p.id);
+  const deck = shuffle(buildDeck());
+  const cardsPerPlayer = (S.round===1) ? 7 : 6;
+  const hands = {};
+  active.forEach(p=>{ hands[p.id] = deck.splice(0,cardsPerPlayer); });
+  let neutral = null;
+  if(active.length===2){
+    neutral = deck.splice(0,3);
+    neutral.forEach(c=> c.fromNeutral = true);
+  }
+  S.dealCounter = (S.dealCounter||0)+1;
+  const offset = (S.dealCounter-1) % activeIds.length;
+  // The order moves along each deal: whoever played first now plays second,
+  // and whoever played last now plays first.
+  const kontraOrder = offset===0 ? activeIds.slice()
+    : activeIds.slice(-offset).concat(activeIds.slice(0, activeIds.length-offset));
+  S.dealState = {
+    active: activeIds,
+    phase: S.dealPhase,       // 'collect' or 'elimination'
+    kontraOrder,              // turn order for this deal's kontra decisions
+    hands,              // 6 raw cards per player id
+    chosenHand: {},     // cards kept in hand per player id (filled on confirm)
+    kontraSend: {},     // per player id: [{card, targetId}, ...] — exactly ONE card per opponent
+    kontraIn: {},       // cards received per player id (variable count)
+    neutral,
+    humanConfirmed:false,
+    revealed:false,
+    result:null
+  };
+  if(S.dealPhase==='elimination'){
+    S.dealState._startTotals = {};
+    activeIds.forEach(id=>{ S.dealState._startTotals[id] = S.players[id].total; });
+    // Mandatory ante: everyone puts in 10 points before the cards are dealt.
+    S.dealState._ante = {};
+    activeIds.forEach(id=>{
+      const ante = Math.min(10, S.players[id].total);
+      S.players[id].total -= ante;
+      S.pot += ante;
+      S.dealState._ante[id] = ante;
+    });
+  }
+  S.screen='dealing';
+}
+
+/* Bots: give exactly ONE card to each opponent, keep the rest */
+function autoAssignBots(){
+  const ds = S.dealState;
+  ds.active.forEach(id=>{
+    const p = S.players[id];
+    if(p.isHuman) return;
+    const raw = shuffle(ds.hands[id]);
+    const others = ds.active.filter(oid=>oid!==id);
+    const sendCards = raw.slice(0, others.length);
+    const keepCards = raw.slice(others.length);
+    ds.chosenHand[id] = keepCards;
+    ds.kontraSend[id] = others.map((oid,i)=>({card:sendCards[i], targetId:oid}));
+  });
+}
+
+function finalizeHumanChoice(keepCards, sendAssignments){
+  const ds = S.dealState;
+  ds.chosenHand[0] = keepCards;
+  ds.kontraSend[0] = sendAssignments; // [{card, targetId}, ...]
+  ds.humanConfirmed = true;
+}
+
+/* Collect every sent card into its chosen recipient's kontra field */
+function distributeKontra(){
+  const ds = S.dealState;
+  ds.active.forEach(id=>{ ds.kontraIn[id] = []; });
+  ds.active.forEach(id=>{
+    (ds.kontraSend[id]||[]).forEach(({card,targetId})=>{
+      if(!ds.kontraIn[targetId]) ds.kontraIn[targetId]=[];
+      ds.kontraIn[targetId].push(card);
+    });
+  });
+}
+
+/* ============ KONTRA MATH ============ */
+function derivedLabel(v){
+  if(v===1) return 'A';
+  if(v===11) return 'J';
+  if(v===12) return 'D';
+  if(v===13) return 'K';
+  return String(v);
+}
+function applyKontra(handCards, kontraCards){
+  if(!kontraCards || kontraCards.length===0) return handCards.slice();
+  const maxCard = handCards.reduce((a,b)=> b.indiv>a.indiv?b:a);
+  const minKontra = kontraCards.reduce((a,b)=> b.indiv<a.indiv?b:a);
+  // Equal values cancel out — the hand card keeps its original value.
+  if(minKontra.indiv === maxCard.indiv) return handCards.slice();
+  let newVal;
+  if(minKontra.indiv < maxCard.indiv) newVal = maxCard.indiv - minKontra.indiv;
+  else newVal = maxCard.indiv + minKontra.indiv;
+  if(newVal>13) newVal=13;
+  if(newVal<1) newVal=1;
+  // The kontra (indiv) scale treats A as 1 (low), but hand combinations
+  // (pairs, straights, flushes...) score A as 14 (high) — same scale a real
+  // Ace card uses. Without this, a derived "A" would never pair up with an
+  // actual Ace in hand.
+  const comboVal = newVal===1 ? 14 : newVal;
+  const derived = {
+    rank:derivedLabel(newVal), suit:maxCard.suit, indiv:newVal, combo:comboVal,
+    derived:true, from:maxCard.rank+maxCard.suit
+  };
+  return handCards.map(c => c===maxCard ? derived : c);
+}
+
+/* ============ HAND EVALUATION ============ */
+function combinations(arr, k){
+  const res=[];
+  function rec(start, chosen){
+    if(chosen.length===k){ res.push(chosen.slice()); return; }
+    for(let i=start;i<arr.length;i++){
+      chosen.push(arr[i]);
+      rec(i+1, chosen);
+      chosen.pop();
+    }
+  }
+  rec(0,[]);
+  return res;
+}
+
+function evaluate5(cards){
+  const sorted = cards.slice().sort((a,b)=>b.combo-a.combo);
+  const counts = {};
+  sorted.forEach(c=> counts[c.combo] = (counts[c.combo]||0)+1);
+  const groups = Object.entries(counts).map(([v,c])=>({v:+v,c})).sort((a,b)=> b.c-a.c || b.v-a.v);
+  const suits = {};
+  sorted.forEach(c=> suits[c.suit]=(suits[c.suit]||0)+1);
+  const isFlush = Object.values(suits).some(c=>c===5);
+  const distinctVals = [...new Set(sorted.map(c=>c.combo))].sort((a,b)=>b-a);
+  let isStraight=false, straightHigh=null;
+  if(distinctVals.length===5){
+    if(distinctVals[0]-distinctVals[4]===4){ isStraight=true; straightHigh=distinctVals[0]; }
+  }
+  let type, rank, tiebreak;
+  if(isFlush && isStraight && straightHigh===14){
+    type='Rojal fleš'; rank=9; tiebreak=[straightHigh];
+  } else if(isFlush && isStraight){
+    type='Fleš skala'; rank=8; tiebreak=[straightHigh];
+  } else if(groups[0].c===4){
+    type='Poker'; rank=7; tiebreak=[groups[0].v, groups[1].v];
+  } else if(groups[0].c===3 && groups[1] && groups[1].c>=2){
+    type='Ful'; rank=6; tiebreak=[groups[0].v, groups[1].v];
+  } else if(isFlush){
+    type='Fleš'; rank=5; tiebreak=distinctVals;
+  } else if(isStraight){
+    type='Kenta'; rank=4; tiebreak=[straightHigh];
+  } else if(groups[0].c===3){
+    type='Triling'; rank=3; tiebreak=[groups[0].v, ...groups.slice(1).map(g=>g.v)];
+  } else if(groups[0].c===2 && groups[1] && groups[1].c===2){
+    type='Dva para'; rank=2; tiebreak=[groups[0].v, groups[1].v, groups[2]?groups[2].v:0];
+  } else if(groups[0].c===2){
+    type='Jedan par'; rank=1; tiebreak=[groups[0].v, ...groups.slice(1).map(g=>g.v)];
+  } else {
+    type='Visoka karta'; rank=0; tiebreak=distinctVals;
+  }
+
+  // A pair, trips, quads (and so also two-pair / full house) can't be built
+  // entirely out of the shared open-field cards — you need at least one
+  // connecting card of your own (hand or kontra) in that specific group,
+  // otherwise both players at the table would trivially share the exact
+  // same combination regardless of what they actually hold.
+  if(rank===1 || rank===2 || rank===3 || rank===6 || rank===7){
+    const matchGroupValues = groups.filter(g=>g.c>=2).map(g=>g.v);
+    const hasUnconnectedGroup = matchGroupValues.some(v=>
+      sorted.filter(c=>c.combo===v).every(c=>c.fromNeutral)
+    );
+    if(hasUnconnectedGroup) return null; // invalid combo — caller skips it
+  }
+
+  return {type, rank, tiebreak, cards:sorted};
+}
+
+function cmpHand(a,b){
+  if(a.rank!==b.rank) return b.rank-a.rank;
+  for(let i=0;i<Math.max(a.tiebreak.length,b.tiebreak.length);i++){
+    const av=a.tiebreak[i]||0, bv=b.tiebreak[i]||0;
+    if(av!==bv) return bv-av;
+  }
+  return 0;
+}
+
+function bestHandFrom(cards){
+  const k = Math.min(5, cards.length);
+  const combos = combinations(cards, k);
+  let best=null;
+  combos.forEach(c=>{
+    const ev = evaluate5(c);
+    if(!ev) return; // invalid combo — e.g. a pair made entirely of shared open-field cards
+    if(!best || cmpHand(ev,best)<0) best=ev;
+  });
+  return best;
+}
+
+/* ============ RESOLVE DEAL ============ */
+function resolveDeal(){
+  const ds = S.dealState;
+  distributeKontra();
+  const perPlayer = [];
+  ds.active.forEach(id=>{
+    const hand = ds.chosenHand[id];
+    const kontraIn = ds.kontraIn[id] || [];
+    const adjustedHand = applyKontra(hand, kontraIn);
+    let pool = adjustedHand.concat(kontraIn);
+    if(ds.neutral) pool = pool.concat(ds.neutral);
+    const best = bestHandFrom(pool);
+    perPlayer.push({
+      id, hand, kontraIn, adjustedHand, best
+    });
+  });
+  perPlayer.sort((a,b)=>cmpHand(a.best,b.best));
+  perPlayer.forEach((entry,i)=>{
+    entry.place = i+1;
+    if(ds.phase==='elimination'){
+      // No table points here — points only move via the stake/pot mechanic.
+      entry.points = 0;
+    } else {
+      const table = POINTS[entry.best.type];
+      const pts = entry.best.type==='Rojal fleš' ? (i===0?1000:0) : (table[i] ?? 0);
+      entry.points = pts;
+      const p = S.players.find(pl=>pl.id===entry.id);
+      p.roundTokens += pts;
+      p.total += pts;
+    }
+  });
+  ds.result = perPlayer;
+  ds.revealed = true;
+  S.screen='reveal';
+}
+
+/* ============ ROUND / ELIMINATION FLOW ============ */
+function advanceAfterReveal(){
+  const ds = S.dealState;
+  if(ds.active.length===0) return;
+  if(ds.phase==='collect'){
+    if(S.dealInRound<S.dealsInRound){
+      S.dealInRound++;
+      startDeal();
+      autoAssignBots();
+    } else {
+      S.dealPhase='elimination';
+      startDeal();
+      autoAssignBots();
+    }
+  } else {
+    // the elimination-round deal has just been revealed
+    S.screen='elimination';
+  }
+}
+
+/* ============ ELIMINATION BETTING (turn-based, ante + Hold'em-style betting) ============
+   Every active player enters an elimination deal with at least 10 points
+   (anyone below 10 was removed at the end of the previous elimination deal).
+   Before the cards are dealt, everyone automatically antes 10 points into
+   the pot. Betting then proceeds in turn order (ds._order): since everyone
+   already matches the ante, the first player to act can check (pass) or bet
+   on top of it; once someone bets or raises, everyone else must fold, call
+   the current highest stake, or raise it again. The round ends (cards get
+   shown) once every remaining player has matched the highest stake, or only
+   one player is left in the hand. */
+const MIN_OPEN_BET = 5;
+const BET_STEP = 5; // minimum increment for additional bets/raises
+
+function ensureBettingState(){
+  const ds = S.dealState;
+  if(ds._contrib===undefined){
+    ds._contrib = {};
+    ds.active.forEach(id=>{ ds._contrib[id] = (ds._ante && ds._ante[id]) || 0; });
+    ds._highest = Math.max(0, ...ds.active.map(id=>ds._contrib[id]));
+    ds._folded = new Set();
+    ds._order = ds.kontraOrder.slice();
+    ds._toAct = ds._order.slice();
+  }
+}
+
+/* How good is this hand, on a 0..1 scale? Based purely on the player's own
+   best combo (category + the highest tiebreak card within it) — a bot never
+   peeks at anyone else's cards or the eventual placement, only its own hand,
+   same as a real player would. */
+function handStrength(best){
+  const tie = (best.tiebreak && best.tiebreak.length) ? best.tiebreak[0] : 0;
+  const tieFactor = Math.max(0, Math.min(1, (tie-2)/12)); // 2..14 -> 0..1
+  return Math.min(1, (best.rank + tieFactor) / 10); // rank 0..9 -> 0..1
+}
+
+/* One bot's turn: open, call, raise, or fold — driven by how strong its own
+   hand actually is, with pot odds factored into the call/fold line and some
+   randomness so it isn't perfectly readable. */
+/* Bet size for a given hand strength, scaled to the bot's own stack so a
+   strong hand pushes real money in regardless of whether the stack is
+   small or large — not just a flat +20/+30. */
+function botBetSize(strength, total){
+  let frac;
+  if(strength>=0.85) frac = 0.35;       // premium hand — bet big
+  else if(strength>=0.7)  frac = 0.20;  // strong hand
+  else if(strength>=0.5)  frac = 0.10;  // decent hand
+  else                     frac = 0.03; // weak/mediocre — minimal
+  let amt = Math.round((total*frac)/BET_STEP)*BET_STEP;
+  amt = Math.max(MIN_OPEN_BET, amt);
+  return Math.min(amt, total);
+}
+
+function botTakeTurn(id){
+  const ds = S.dealState;
+  const p = S.players[id];
+  const entry = ds.result.find(r=>r.id===id);
+  const strength = handStrength(entry.best);
+  const need = ds._highest - ds._contrib[id];
+
+  if(need>0 && p.total<=0){
+    // Already all-in with nothing left to add — automatically stays in for
+    // whatever side pot they're already eligible for.
+    return;
+  }
+
+  if(need<=0){
+    // Already matched (fresh off the ante, or after everyone caught up to a
+    // raise) — this bot can check for free, or bet on top of it. Good hands
+    // bet much more often, and much bigger, than mediocre ones.
+    const wantsToBet = strength>=0.7 ? Math.random()<0.95
+                      : strength>=0.45 ? Math.random()<0.6
+                      : strength>=0.25 ? Math.random()<0.2
+                      : Math.random()<0.05;
+    if(wantsToBet && p.total>0){
+      const amt = botBetSize(strength, p.total);
+      p.total -= amt; S.pot += amt;
+      ds._contrib[id] += amt;
+      ds._highest = Math.max(ds._highest, ds._contrib[id]);
+      ds._toAct = ds._order.filter(oid=> oid!==id && !ds._folded.has(oid) && ds.active.includes(oid));
+    }
+    // otherwise: checks, nothing changes
+    return;
+  }
+
+  const potOdds = need / Math.max(1, S.pot + need); // fraction of the resulting pot this call costs
+  // Weak hand facing a real bet: fold, unless the call is cheap relative to the pot.
+  if(strength<0.35 && potOdds>0.28 && Math.random()<0.85){
+    ds._folded.add(id);
+    return;
+  }
+  if(strength<0.15 && Math.random()<0.6){
+    ds._folded.add(id);
+    return;
+  }
+
+  // Strong hands raise almost every time, and raise big; medium hands sometimes
+  // raise; occasional bluff-raise from a weak hand to stay unpredictable.
+  const wantsToRaise = (strength>=0.7 && Math.random()<0.9)
+    || (strength>=0.45 && Math.random()<0.4)
+    || (strength<0.2 && Math.random()<0.08);
+
+  if(wantsToRaise && p.total>need){
+    const desiredBump = Math.max(MIN_OPEN_BET, botBetSize(strength, p.total));
+    const target = Math.min(ds._highest + desiredBump, ds._contrib[id] + p.total);
+    const pay = Math.min(target - ds._contrib[id], p.total);
+    p.total -= pay; S.pot += pay;
+    ds._contrib[id] += pay;
+    ds._highest = Math.max(ds._highest, ds._contrib[id]);
+    ds._toAct = ds._order.filter(oid=> oid!==id && !ds._folded.has(oid) && ds.active.includes(oid));
+    return;
+  }
+
+  const pay = Math.min(need, p.total);
+  p.total -= pay; S.pot += pay;
+  ds._contrib[id] += pay;
+}
+
+/* Advance through bot turns automatically; stop once it's the human's turn
+   (id 0, still in the hand, still owing an action) or the betting is over. */
+function processBettingUntilHuman(){
+  const ds = S.dealState;
+  ensureBettingState();
+  while(true){
+    const contenders = ds.active.filter(id=>!ds._folded.has(id));
+    if(contenders.length<=1){ ds._bettingDone = true; return; }
+    if(ds._toAct.length===0 && ds._highest>0){ ds._bettingDone = true; return; }
+    if(ds._toAct.length===0){ return; } // shouldn't happen, safety valve
+    const nextId = ds._toAct[0];
+    if(ds._folded.has(nextId) || !ds.active.includes(nextId)){ ds._toAct.shift(); continue; }
+    if(nextId===0){
+      const humanNeed = ds._highest - ds._contrib[0];
+      if(humanNeed>0 && S.players[0].total<=0){
+        // Already all-in with nothing left to add — nothing to decide, move on.
+        ds._toAct.shift();
+        continue;
+      }
+      return; // wait for human input
+    }
+    ds._toAct.shift();
+    botTakeTurn(nextId);
+  }
+}
+
+function humanOpenBet(amount){
+  const ds = S.dealState; const human = S.players[0];
+  ds._toAct.shift();
+  const amt = Math.max(0, Math.min(amount, human.total));
+  if(amt<=0){ ds._folded.add(0); }
+  else { human.total -= amt; S.pot += amt; ds._contrib[0] = amt; ds._highest = amt; }
+  processBettingUntilHuman();
+  render();
+}
+function humanCall(){
+  const ds = S.dealState; const human = S.players[0];
+  ds._toAct.shift();
+  const need = ds._highest - ds._contrib[0];
+  const pay = Math.min(need, human.total);
+  human.total -= pay; S.pot += pay; ds._contrib[0] += pay;
+  processBettingUntilHuman();
+  render();
+}
+function humanCheck(){
+  const ds = S.dealState;
+  ds._toAct.shift();
+  processBettingUntilHuman();
+  render();
+}
+function humanRaiseTo(target){
+  const ds = S.dealState; const human = S.players[0];
+  ds._toAct.shift();
+  const pay = Math.min(target - ds._contrib[0], human.total);
+  human.total -= pay; S.pot += pay; ds._contrib[0] += pay;
+  ds._highest = Math.max(ds._highest, ds._contrib[0]);
+  ds._toAct = ds._order.filter(oid=> oid!==0 && !ds._folded.has(oid) && ds.active.includes(oid));
+  processBettingUntilHuman();
+  render();
+}
+function humanFold(){
+  const ds = S.dealState;
+  ds._toAct.shift();
+  ds._folded.add(0);
+  processBettingUntilHuman();
+  render();
+}
+
+/* Award the pot to the best hand(s) among the players who didn't fold.
+   If someone couldn't fully match a bet (went all-in with everything they
+   had), they can only win up to what they put in — the rest of the pot,
+   contributed by players who bet beyond that level, forms a side pot that
+   goes to the next-best eligible hand. */
+function finalizeElimBetting(){
+  const ds = S.dealState;
+  const foldedIds = ds._folded || new Set();
+  S._potAmount = S.pot;
+  S._potWinners = [];
+
+  const contribs = ds.active.map(id=>({
+    id,
+    amount: (ds._contrib && ds._contrib[id]) || 0,
+    folded: foldedIds.has(id)
+  }));
+
+  const levels = [...new Set(contribs.map(c=>c.amount))].filter(v=>v>0).sort((a,b)=>a-b);
+  let prevLevel = 0;
+  levels.forEach(level=>{
+    let potSize = 0;
+    contribs.forEach(c=>{
+      if(c.amount > prevLevel) potSize += Math.min(c.amount, level) - prevLevel;
+    });
+    const eligible = contribs.filter(c=> !c.folded && c.amount >= level);
+    if(potSize>0 && eligible.length>0){
+      let winnerId=null, winnerHand=null;
+      eligible.forEach(c=>{
+        const entry = ds.result.find(r=>r.id===c.id);
+        if(!winnerHand || cmpHand(entry.best, winnerHand)<0){ winnerHand=entry.best; winnerId=c.id; }
+      });
+      const winner = S.players.find(p=>p.id===winnerId);
+      winner.total += potSize;
+      S._potWinners.push({name:winner.name, amount:potSize});
+    }
+    prevLevel = level;
+  });
+
+  S.pot = 0;
+  S.stakes = {};
+}
+
+// Exactly one player drops out per round (4 → 3 → 2 → winner): the one who
+// fell below 10 points with the fewest points. If two are tied at the bottom,
+// nobody drops yet and another elimination hand is played.
+function eliminateOne(){
+  const low = activePlayers().filter(p=>p.total<10).sort((a,b)=>a.total-b.total);
+  if(low.length===0) return [];
+  if(low.length>1 && low[0].total===low[1].total) return [];
+  low[0].active=false;
+  return [low[0].name];
+}
+function doElimination(){
+  let justEliminated=[];
+  justEliminated = eliminateOne();
+  S.players.forEach(p=> p.roundTokens=0);
+
+  // Once the human is out of the game, the remaining elimination hands are
+  // bot-only and need no input — fast-forward through them instead of
+  // making the person click "next hand" over and over for a fight that
+  // doesn't involve them.
+  if(justEliminated.length===0 && !S.players[0].active){
+    let guard=0;
+    while(activePlayers().length>1 && justEliminated.length===0 && guard<10000){
+      guard++;
+      startDeal(); autoAssignBots();
+      resolveDeal();
+      ensureBettingState(); processBettingUntilHuman(); finalizeElimBetting();
+      justEliminated = eliminateOne();
+    }
+    S.players.forEach(p=> p.roundTokens=0);
+  }
+
+  S._eliminatedList = justEliminated;
+  const stillActive = activePlayers();
+  if(stillActive.length<=1){
+    S.screen='winner';
+  } else if(justEliminated.length===0){
+    // Nobody dropped below 10 yet — the elimination round keeps going:
+    // deal another elimination hand with fresh betting.
+    startDeal();
+    autoAssignBots();
+  } else if(S.round>=3){
+    S.screen='winner';
+  } else {
+    S.round++;
+    S.dealInRound=1;
+    // Point-collecting deals per round = players × players (16, then 9, then 4).
+    S.dealsInRound = activePlayers().length * activePlayers().length;
+    S.dealPhase='collect';
+    startDeal();
+    autoAssignBots();
+  }
+}
+
+function determineWinner(){
+  const active = activePlayers();
+  if(active.length===1) return active[0];
+  return S.players.slice().sort((a,b)=>b.total-a.total)[0];
+}
+
+/* ============ RENDER ============ */
+function cardEl(c, opts={}){
+  const isRed = RED_SUITS.includes(c.suit);
+  const cls = ['card', isRed?'red':'black'];
+  if(c.derived) cls.push('derived');
+  if(opts.selected) cls.push('selected');
+  if(opts.selectable) cls.push('selectable');
+  const label = c.rank;
+  const div = document.createElement('div');
+  div.className = cls.join(' ');
+  div.innerHTML = `
+    ${c.derived?'<span class="tag">kontra</span>':''}
+    <div class="corner tl"><div class="r">${label}</div><div class="s">${c.suit}</div></div>
+    <div class="pip">${c.suit}</div>
+    <div class="corner br"><div class="r">${label}</div><div class="s">${c.suit}</div></div>
+  `;
+  if(opts.onClick) div.addEventListener('click', opts.onClick);
+  return div;
+}
+
+/* Small inline SVG poker-chip icon, used next to point totals/bets so they
+   read as "chips" rather than plain numbers. */
+function chipIconSVG(){
+  return `<svg class="chip-ico" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="16" cy="16" r="14" fill="#c23b3e" stroke="#f8f1df" stroke-width="1.5"/>
+    <circle cx="16" cy="16" r="9.5" fill="none" stroke="#f8f1df" stroke-width="1.5" stroke-dasharray="4 3.2"/>
+    <circle cx="16" cy="16" r="5.5" fill="#f8f1df"/>
+  </svg>`;
+}
+
+function statusStrip(){
+  const div=document.createElement('div');
+  div.className='status-strip';
+  const active=activePlayers();
+  div.innerHTML = `
+    <span><b>Runda:</b> ${S.round}/3</span>
+    <span><b>Deljenje:</b> ${S.dealInRound}/${S.dealsInRound}</span>
+    <span><b>Igrači u igri:</b> ${active.map(p=>p.name).join(', ')}</span>
+  `;
+  return div;
+}
+
+/* Raspored mesta za sto: id0=dole(vi), id1=desno, id2=gore(naspram vas), id3=levo(naspram id1) */
+const SEAT_ORDER = ['bottom','right','top','left'];
+
+function renderTable(app, opts={}){
+  const wrap=document.createElement('div'); wrap.className='table-wrap'+(opts.resultById?' revw':'')+(opts.assignInfo?' selw':'');
+  const rail=document.createElement('div'); rail.className='table-rail';
+  wrap.appendChild(rail);
+  const felt=document.createElement('div'); felt.className='table-felt';
+  wrap.appendChild(felt);
+
+  const label=document.createElement('div'); label.className='table-center-label';
+  label.textContent = opts.centerText!==undefined ? opts.centerText : `Runda ${S.round}/3 · Deljenje ${S.dealInRound}/${S.dealsInRound}`;
+  // An empty centerText means "nothing to say here" (e.g. the reveal, where
+  // every seat is full of cards) — the label then only appears for the open field.
+  const hideLabelUnlessNeutral = opts.centerText==='';
+  if(!hideLabelUnlessNeutral || (S.dealState && S.dealState.neutral)) wrap.appendChild(label);
+
+  // Only two players left — the open/neutral field is shared table-wide, so
+  // it belongs at the table's center, not in a panel of its own.
+  const dsNow = S.dealState;
+  if(dsNow && dsNow.neutral){
+    const capt=document.createElement('div'); capt.className='center-neutral-caption';
+    capt.textContent='Otvoreno polje';
+    label.appendChild(capt);
+    const row=document.createElement('div'); row.className='center-neutral-cards';
+    const nShow = opts.neutralCount!==undefined ? opts.neutralCount : dsNow.neutral.length;
+    dsNow.neutral.slice(0,nShow).forEach(c=>{
+      const isRed = RED_SUITS.includes(c.suit);
+      const span=document.createElement('span');
+      span.className = `mc ${isRed?'red':'black'}`;
+      span.innerHTML = `<span class="r">${c.rank}</span><span class="s">${c.suit}</span>`;
+      row.appendChild(span);
+    });
+    label.appendChild(row);
+  }
+
+  const ai = opts.assignInfo;
+
+  const seatEls={};
+  S.players.forEach(p=>{
+    const pos = SEAT_ORDER[p.id];
+    const seat=document.createElement('div');
+    let cls = `seat ${pos}`;
+    if(p.isHuman) cls+=' you';
+    if(!p.active) cls+=' eliminated';
+    if(opts.turnId===p.id) cls+=' active-turn';
+    const isClickable = ai && ai.clickableIds && ai.clickableIds.has(p.id);
+    if(isClickable) cls+=' tappable';
+    seat.className = cls;
+
+    const res = opts.resultById && opts.resultById[p.id];
+    const badge = res ? `<span class="badge-place">${res.place}</span>` : '';
+    let footer = '';
+    const hs = p.isHuman && opts.handSelect;
+    if(res){
+      const tag = res.type ? `<div class="combo-tag">${res.type}</div>` : `<div class="combo-tag" style="opacity:.75;">odustao/la</div>`;
+      const revealCards = opts.cardsById && opts.cardsById[p.id];
+      if(revealCards && revealCards.length){
+        const kset = opts.kontraIdsById && opts.kontraIdsById[p.id];
+        const mk = c=>{
+          const isRed = RED_SUITS.includes(c.suit);
+          const k = kset && kset.has(c.id) ? ' incoming' : '';
+          return `<span class="mc${k} ${isRed?'red':'black'}"><span class="r">${c.rank}</span><span class="s">${c.suit}</span></span>`;
+        };
+        // Own hand on top, kontra cards in a second row underneath.
+        const handMcs = revealCards.filter(c=>!(kset && kset.has(c.id))).map(mk).join('');
+        const kontraMcs = revealCards.filter(c=>kset && kset.has(c.id)).map(mk).join('');
+        footer = `${tag}<div class="backs rev">${handMcs}</div>` + (kontraMcs ? `<div class="backs rev">${kontraMcs}</div>` : '');
+      } else {
+        footer = tag;
+      }
+    } else if(ai && ai.assignMap && ai.assignMap[p.id]){
+      // They already got a kontra card from us, but that's on top of the
+      // hand they're still holding — keep showing their card-backs too.
+      const n = (opts.cardCountById && opts.cardCountById[p.id]!=null) ? opts.cardCountById[p.id] : 3;
+      const cbs = n>0 ? Array.from({length:n}).map(()=>'<span class="cb"></span>').join('') : '';
+      const extraC = opts.extraCardsById && opts.extraCardsById[p.id];
+      const kRow = (extraC && extraC.length) ? extraC.map(c=>{
+        const isRed = RED_SUITS.includes(c.suit);
+        return `<span class="mc incoming ${isRed?'red':'black'}"><span class="r">${c.rank}</span><span class="s">${c.suit}</span></span>`;
+      }).join('') : '';
+      // The card we gave lands in their kontra field, face-down, below their hand.
+      const nk = 1 + ((opts.kBacksById && opts.kBacksById[p.id]) || 0);
+      const kb = Array.from({length:nk}).map(()=>'<span class="cb"></span>').join('');
+      footer = `${cbs ? `<div class="backs">${cbs}</div>` : ''}<div class="backs">${kRow || kb}</div>`;
+    } else if(p.active){
+      const ownCards = p.isHuman && opts.cardsById && opts.cardsById[p.id];
+      // Cards already handed to this seat by players earlier in the kontra
+      // order — shown with a dashed border regardless of whose seat it is,
+      // not just the human's, so a bot's incoming kontra cards are visible too.
+      const extraCards = opts.extraCardsById && opts.extraCardsById[p.id];
+      const extraMcs = (extraCards||[]).map(c=>{
+        const isRed = RED_SUITS.includes(c.suit);
+        return `<span class="mc incoming ${isRed?'red':'black'}"><span class="r">${c.rank}</span><span class="s">${c.suit}</span></span>`;
+      }).join('');
+      // Cards handed over after this screen's "known" window — count bump
+      // only, no face, since whoever's watching isn't meant to know them yet.
+      const hiddenN = (opts.hiddenCountById && opts.hiddenCountById[p.id]) || 0;
+      const hiddenCbs = hiddenN>0 ? Array.from({length:hiddenN}).map(()=>'<span class="cb"></span>').join('') : '';
+      if(ownCards && ownCards.length){
+        const mcs = ownCards.filter(c=>!(hs && hs.assignedIds && hs.assignedIds.has(c.id))).map(c=>{
+          const isRed = RED_SUITS.includes(c.suit);
+          const cls = ['mc', isRed?'red':'black'];
+          if(opts.kontraIdsById && opts.kontraIdsById[p.id] && opts.kontraIdsById[p.id].has(c.id)) cls.push('incoming');
+          let attr = '';
+          if(hs){
+            cls.push('selectable');
+            if(hs.assignedIds && hs.assignedIds.has(c.id)) cls.push('assigned');
+            if(hs.selectedCardId===c.id) cls.push('selected');
+            attr = ` data-card-id="${c.id}"`;
+          }
+          return `<span class="${cls.join(' ')}"${attr}><span class="r">${c.rank}</span><span class="s">${c.suit}</span></span>`;
+        }).join('');
+        // Kontra cards that landed on this seat sit in a second row below the hand.
+        footer = `<div class="backs">${mcs}${hiddenCbs}</div>` + (extraMcs ? `<div class="backs">${extraMcs}</div>` : '');
+      } else {
+        const n = (opts.cardCountById && opts.cardCountById[p.id]!=null) ? opts.cardCountById[p.id] : 3;
+        if(n>0 || extraMcs || hiddenCbs || (opts.kBacksById && opts.kBacksById[p.id]>0)){
+          const cbs = n>0 ? Array.from({length:n}).map(()=>'<span class="cb"></span>').join('') : '';
+          const nkb = (opts.kBacksById && opts.kBacksById[p.id]) || 0;
+          const kbs = nkb>0 ? Array.from({length:nkb}).map(()=>'<span class="cb"></span>').join('') : '';
+          footer = (cbs||hiddenCbs ? `<div class="backs">${cbs}${hiddenCbs}</div>` : '') + (extraMcs ? `<div class="backs">${extraMcs}</div>` : (kbs ? `<div class="backs">${kbs}</div>` : ''));
+        }
+      }
+    }
+    const betInfo = opts.betById && opts.betById[p.id];
+    const delta = opts.deltaById && opts.deltaById[p.id];
+    const betChip = (betInfo && betInfo.amount>0)
+      ? `<div class="seat-chip">${chipIconSVG()}${betInfo.folded?'<s>'+betInfo.amount+'</s>':betInfo.amount}</div>`
+      : delta
+        ? `<div class="seat-chip" style="color:${delta.color};">${delta.text}</div>`
+        : '';
+    seat.innerHTML = `
+      <div class="avatar">${p.name[0]}${badge}</div>
+      <div class="sname">${p.name}${p.isHuman?' (vi)':''}</div>
+      <div class="sscore">${p.total} poena</div>
+      ${footer}
+      ${betChip}
+    `;
+    if(isClickable){
+      seat.addEventListener('click', ()=> ai.onSeatClick(p.id));
+    }
+    if(hs){
+      seat.addEventListener('click', (e)=>{
+        const mc = e.target.closest ? e.target.closest('.mc[data-card-id]') : null;
+        if(mc) hs.onCardClick(mc.getAttribute('data-card-id'));
+      });
+    }
+    wrap.appendChild(seat);
+    seatEls[p.id]=seat;
+  });
+
+  app.appendChild(wrap);
+  if(opts.kontraIdsById){
+    const lg=document.createElement('div'); lg.className='kontra-legend';
+    lg.innerHTML='<i></i>Isprekidani okvir sa „K“ = kontra karta';
+    app.appendChild(lg);
+  }
+  return {wrap, seatEls};
+}
+
+function runDealAnimation(wrap, seatEls, activeIds, onDone){
+  const rect = wrap.getBoundingClientRect();
+  const cx = rect.width/2, cy = rect.height/2;
+  const cardsPerPlayer = (S.dealState.hands[activeIds[0]]||[]).length || 6;
+  // Dealt from the deck one card at a time, starting with whoever plays first,
+  // then clockwise in play order — the way a real dealer goes round the table.
+  const playOrder = (S.dealState.kontraOrder||activeIds).filter(id=>activeIds.includes(id));
+  const order=[];
+  for(let round=0; round<cardsPerPlayer; round++){
+    playOrder.forEach(id=>order.push(id));
+    // Two players left: after each pair the next card goes to the open field
+    // (first card to whoever plays first, second to who plays second, third
+    // to the open field) until its three cards are down.
+    if(S.dealState.neutral && round<S.dealState.neutral.length) order.push('N');
+  }
+  let neutralDealt = 0;
+  let i=0;
+  function step(){
+    if(i>=order.length){ setTimeout(onDone, 260); return; }
+    if(order[i]==='N'){
+      i++;
+      const row = wrap.querySelector('.center-neutral-cards');
+      const c = S.dealState.neutral[neutralDealt++];
+      if(row && c){
+        const isRed = RED_SUITS.includes(c.suit);
+        const span=document.createElement('span');
+        span.className = `mc ${isRed?'red':'black'}`;
+        span.innerHTML = `<span class="r">${c.rank}</span><span class="s">${c.suit}</span>`;
+        row.appendChild(span);
+      }
+      setTimeout(step, 220);
+      return;
+    }
+    const seatEl = seatEls[order[i]];
+    const srect = seatEl.getBoundingClientRect();
+    const tx = (srect.left - rect.left + srect.width/2) - cx;
+    const ty = (srect.top - rect.top + srect.height/2) - cy;
+    const card=document.createElement('div');
+    card.className='flying-card card-back';
+    card.style.left=cx+'px'; card.style.top=cy+'px';
+    wrap.appendChild(card);
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        card.style.opacity='1';
+        card.style.transform=`translate(${tx}px, ${ty}px) rotate(${Math.round(Math.random()*30-15)}deg)`;
+      });
+    });
+    const targetSeat = seatEl;
+    setTimeout(()=>{
+      card.remove();
+      // The card has landed: it now shows in that player's hand.
+      let row = targetSeat.querySelector('.backs');
+      if(!row){ row = document.createElement('div'); row.className='backs'; targetSeat.appendChild(row); }
+      const cb = document.createElement('span'); cb.className='cb'; row.appendChild(cb);
+    }, 380);
+    i++;
+    setTimeout(step, 120);
+  }
+  step();
+}
+
+/* Animate a single face-up card flying from its current spot in the hand
+   (fromRect, viewport coords) across to an opponent's seat (toRect), used
+   when assigning a kontra card so the transfer is visible, not just instant. */
+function flyCardAnimation(fromRect, toRect, card, onDone, faceDown){
+  // faceDown: animate a plain card-back — used when the human isn't meant to
+  // know the card's value (e.g. a hand-off that happens after their own turn).
+  const el = faceDown ? document.createElement('div') : cardEl(card);
+  if(faceDown) el.className = 'card card-back';
+  el.style.position='fixed';
+  el.style.left=fromRect.left+'px';
+  el.style.top=fromRect.top+'px';
+  el.style.width=fromRect.width+'px';
+  el.style.height=fromRect.height+'px';
+  el.style.margin='0';
+  el.style.zIndex='999';
+  el.style.pointerEvents='none';
+  el.style.transition='transform .42s cubic-bezier(.22,.85,.3,1.05), opacity .25s ease .2s';
+  document.body.appendChild(el);
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      const scale = Math.max(0.3, Math.min(1, toRect.width / fromRect.width));
+      const dx = (toRect.left + toRect.width/2) - (fromRect.left + fromRect.width/2);
+      const dy = (toRect.top + toRect.height/2) - (fromRect.top + fromRect.height/2);
+      el.style.transform = `translate(${dx}px,${dy}px) scale(${scale}) rotate(${Math.round(Math.random()*24-12)}deg)`;
+      el.style.opacity='0.15';
+    });
+  });
+  setTimeout(()=>{ el.remove(); if(onDone) onDone(); }, 460);
+}
+
+function renderDealing(app){
+  const activeIds = S.dealState.active;
+  // Hands start empty here — the flying-card animation is what "deals" them,
+  // so showing the final hand size before it even runs would spoil it.
+  const cardCountById={};
+  S.players.forEach(p=>{ cardCountById[p.id]=0; });
+  const {wrap, seatEls} = renderTable(app, {centerText:'Deljenje karata...', cardCountById, neutralCount: 0});
+  setTimeout(()=>{
+    runDealAnimation(wrap, seatEls, activeIds, ()=>{
+      if(S.dealState.active.includes(0)){
+        S.screen='select';
+      } else {
+        // human already eliminated — this deal is bots only
+        resolveDeal();
+        if(S.dealState.phase==='elimination'){
+          ensureBettingState();
+          processBettingUntilHuman();
+          finalizeElimBetting();
+        }
+      }
+      render();
+    });
+  }, 60);
+}
+
+function scoreTable(){
+  const div=document.createElement('div');
+  div.className='panel';
+  const rows = S.players.map(p=>`
+    <tr style="opacity:${p.active?1:.45}">
+      <td>${p.name}${p.isHuman?' <span class="muted">(vi)</span>':''}${!p.active?' <span class="elim">– eliminisan</span>':''}</td>
+      <td><span style="display:inline-flex;align-items:center;gap:5px;">${chipIconSVG()}${p.total}</span></td>
+      <td>${p.active?p.roundTokens:'—'}</td>
+    </tr>
+  `).join('');
+  div.innerHTML = `
+    <h2>Ukupan skor</h2>
+    <table class="results">
+      <tr><th>Igrač</th><th>Ukupno poena</th><th>Poena u rundi</th></tr>
+      ${rows}
+    </table>
+  `;
+  return div;
+}
+
+function render(){
+  renderRaw();
+  fitToScreen();
+}
+
+// Everything must fit on one screen with no scrolling: if the content is
+// taller than the visible area, scale the whole game down to fit.
+function fitToScreen(){
+  const app=document.getElementById('app');
+  app.style.transform=''; app.style.marginBottom='';
+  const cs=getComputedStyle(document.body);
+  const avail = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const h = app.offsetHeight;
+  // Constant scale for every screen (based on the tallest layout), so the
+  // table never changes size while playing.
+  const REF = 745;
+  const z = Math.min(1, avail/Math.max(h, REF));
+  if(z<1){
+    app.style.transformOrigin='top center';
+    app.style.transform=`scale(${z})`;
+    app.style.marginBottom=`${-(h*(1-z))}px`;
+  }
+}
+window.addEventListener('resize', ()=>{ try{ fitToScreen(); }catch(e){} });
+
+
+function renderRaw(){
+  const app = document.getElementById('app');
+  app.innerHTML='';
+
+  const oldSoundBtn = document.getElementById('sound-toggle-btn');
+  if(oldSoundBtn) oldSoundBtn.remove();
+
+  const bar=document.createElement('div'); bar.className='appbar';
+  const ttl=document.createElement('div'); ttl.className='appbar-title'; ttl.textContent='♠ Poen Poker';
+  const info=document.createElement('div'); info.className='appbar-pill';
+  info.textContent = S.screen==='intro' ? 'Nova igra' : (S.dealPhase==='elimination' ? `Runda ${S.round}/3 · Eliminaciona faza` : `Runda ${S.round}/3 · Deljenje ${S.dealInRound}/${S.dealsInRound}`);
+  bar.appendChild(ttl); bar.appendChild(info);
+  app.appendChild(bar);
+
+  if(S.screen==='intro') return renderIntro(app);
+  if(S.screen==='dealing') return renderDealing(app);
+  if(S.screen==='bet') return renderBet(app);
+  if(S.screen==='select') return renderSelect(app);
+  if(S.screen==='reveal') return renderReveal(app);
+  if(S.screen==='elimination') return renderElimination(app);
+  if(S.screen==='winner') return renderWinner(app);
+}
+
+function renderIntro(app){
+  const cardCountById={}; S.players.forEach(p=>cardCountById[p.id]=0);
+  renderTable(app, {centerText:'Vi sedite naspram Ane; Nemanja naspram Borisa.', cardCountById});
+  // The first deal starts by itself two seconds after the game opens.
+  clearTimeout(window._introStartTimer);
+  window._introStartTimer = setTimeout(()=>{
+    if(S.screen!=='intro') return;
+    startDeal();
+    autoAssignBots();
+    render();
+  }, 2000);
+}
+
+function renderBet(app){
+  const ds = S.dealState;
+  const human = S.players[0];
+
+  ensureBettingState();
+  processBettingUntilHuman();
+
+  const betById = {};
+  ds.active.forEach(id=>{
+    betById[id] = {amount: ds._contrib[id]||0, folded: ds._folded.has(id)};
+  });
+  const cardCountById = {}; const cardsById = {}; const kontraIdsById = {};
+  ds.result.forEach(r=>{
+    const all = r.adjustedHand.concat(r.kontraIn);
+    cardCountById[r.id] = all.length; cardsById[r.id] = all;
+    kontraIdsById[r.id] = new Set(r.kontraIn.map(c=>c.id));
+  });
+  renderTable(app, {centerText:`Ulog u igri: ${S.pot} poena`, betById, cardCountById, cardsById, kontraIdsById});
+
+  // Betting is played right at the table: the stakes are the chips at each
+  // seat, and the human's actions sit directly under their own seat — no
+  // separate "stakes" or "what next" panels.
+  const folded = ds._folded.has(0);
+  const isHumanTurn = !ds._bettingDone && !folded && ds._toAct[0]===0;
+  const need = ds._highest - ds._contrib[0];
+  const bar=document.createElement('div'); bar.className='seat-actions';
+  const mkBtn=(txt,fn,ghost,dis)=>{
+    const bt=document.createElement('button'); bt.textContent=txt;
+    if(ghost) bt.className='ghost'; if(dis) bt.disabled=true; bt.onclick=fn; return bt;
+  };
+  const stepper=(key,lo,hi)=>{
+    const row=document.createElement('div'); row.className='arow';
+    row.appendChild(mkBtn(`−${BET_STEP}`,()=>{ ds[key]=Math.max(lo,ds[key]-BET_STEP); render(); },true,ds[key]<=lo));
+    const amt=document.createElement('div'); amt.className='aamt'; amt.textContent=ds[key]; row.appendChild(amt);
+    row.appendChild(mkBtn(`+${BET_STEP}`,()=>{ ds[key]=Math.min(hi,ds[key]+BET_STEP); render(); },true,ds[key]+BET_STEP>hi));
+    return row;
+  };
+  const note=(txt)=>{ const n=document.createElement('div'); n.className='anote'; n.textContent=txt; bar.appendChild(n); };
+
+  if(folded){
+    note('Odustali ste od ove ruke — uloženi poeni ostaju u ulogu.');
+  } else if(isHumanTurn && ds._highest===0){
+    // Safety fallback — a hand starting with no stake at all.
+    if(ds._openChoice===undefined) ds._openChoice = MIN_OPEN_BET;
+    note('Vi ste na potezu — koliko ulažete?');
+    bar.appendChild(stepper('_openChoice',MIN_OPEN_BET,human.total));
+    const r=document.createElement('div'); r.className='arow';
+    r.appendChild(mkBtn(`Uloži ${ds._openChoice}`,()=>{ const amount=ds._openChoice; delete ds._openChoice; humanOpenBet(amount); }));
+    r.appendChild(mkBtn('Odustani',()=>{ delete ds._openChoice; humanFold(); },true));
+    bar.appendChild(r);
+  } else if(isHumanTurn){
+    const maxTotal = ds._contrib[0] + human.total;
+    if(ds._raiseChoice===undefined) ds._raiseChoice = Math.min(ds._highest+BET_STEP, maxTotal);
+    const r=document.createElement('div'); r.className='arow';
+    if(need<=0) r.appendChild(mkBtn('Proveri',humanCheck));
+    else r.appendChild(mkBtn(`Izjednači (+${need})`,humanCall));
+    r.appendChild(mkBtn('Odustani',()=>{ delete ds._raiseChoice; humanFold(); },true));
+    bar.appendChild(r);
+    if(maxTotal>ds._highest){
+      const r2=stepper('_raiseChoice',ds._highest+BET_STEP,maxTotal);
+      r2.appendChild(mkBtn(`Povećaj na ${ds._raiseChoice}`,()=>{ const t=ds._raiseChoice; delete ds._raiseChoice; humanRaiseTo(t); },false,ds._raiseChoice<=ds._highest));
+      bar.appendChild(r2);
+    }
+  } else if(ds._bettingDone){
+    note('Svi su izjednačili — otkrivanje karata…');
+  } else {
+    note('Čeka se na ostale igrače…');
+  }
+  app.appendChild(bar);
+  if(ds._bettingDone && !ds._toRevealPending){
+    ds._toRevealPending = true;
+    setTimeout(()=>{
+      if(S.dealState===ds && S.screen==='bet'){ finalizeElimBetting(); S.screen='reveal'; render(); }
+    }, 1500);
+  }
+}
+
+function renderSelect(app){
+  const ds = S.dealState;
+  const raw = ds.hands[0];
+  const opponents = ds.active.filter(id=>id!==0).map(id=>S.players[id]);
+  const order = ds.kontraOrder;
+  const m = opponents.length;
+
+  // Kontra cards are dealt player by player, in turn order: each player hands
+  // a card to every other player, one card at a time, then the next player
+  // does the same. Hand-offs between others play out face-down.
+  if(!ds._k){
+    const events = [];
+    order.forEach(pid=>{
+      // Bots give in play order (first card to whoever plays first, and so on);
+      // on our own turns WE choose who gets each card.
+      order.filter(t=>t!==pid).forEach(t=>{
+        if(pid===0) events.push({from:0, human:true});
+        else {
+          const e = (ds.kontraSend[pid]||[]).find(x=>x.targetId===t);
+          if(e) events.push({from:pid, to:t, card:e.card});
+        }
+      });
+    });
+    ds._k = { events, pos:0, assign:{}, selectedCardId:null, received:[], backs:{} };
+  }
+  const k = ds._k;
+  const ev = k.events[k.pos];
+
+  // Everything has been handed out. Pause so we can look at the cards that
+  // landed on us, then finish the kontra phase by itself.
+  if(!ev){
+    if(!k.holdStarted){
+      k.holdStarted = true;
+      setTimeout(()=>{
+        k.holdDone = true;
+        if(S.dealState===ds && S.screen==='select') render();
+      }, k.received.length ? 2000 : 300);
+    }
+    if(k.holdDone){
+      const usedIds = new Set(Object.values(k.assign).map(c=>c.id));
+      const keepCards = raw.filter(c=>!usedIds.has(c.id));
+      const sendAssignments = opponents.map(p=>({card:k.assign[p.id], targetId:p.id}));
+      finalizeHumanChoice(keepCards, sendAssignments);
+      delete ds._k;
+      resolveDeal();
+      if(ds.phase==='elimination'){ S.screen='bet'; }
+      render();
+      return;
+    }
+  }
+
+  const assignedIds = new Set(Object.values(k.assign).map(c=>c.id));
+  const humanTurn = !!(ev && ev.human);
+  let seatEls;
+
+  function selectCard(cardId){
+    k.selectedCardId = (k.selectedCardId===cardId) ? null : cardId;
+    render();
+  }
+  // Our turn: tap one of our cards, then tap the player who gets it. Once
+  // handed over, it can't be taken back.
+  function onOwnCardClick(cardId){
+    if(!humanTurn || assignedIds.has(cardId) || k.busy) return;
+    k.selectedCardId = (k.selectedCardId===cardId) ? null : cardId;
+    render();
+  }
+  function assignToOpponent(oppId){
+    if(!humanTurn || !k.selectedCardId || k.assign[oppId] || k.busy) return;
+    const card = raw.find(c=>c.id===k.selectedCardId);
+    if(!card) return;
+    const cardDom = app.querySelector('.mc.selected') || app.querySelector('.card.selected');
+    const seatDom = seatEls && seatEls[oppId];
+    k.busy = true;
+    k.assign[oppId] = card;
+    k.selectedCardId = null;
+    const done = ()=>{
+      k.busy = false;
+      if(S.dealState===ds && ds._k===k){ k.pos++; render(); }
+    };
+    if(cardDom && seatDom){
+      flyCardAnimation(cardDom.getBoundingClientRect(), seatDom.getBoundingClientRect(), card, done);
+    } else {
+      done();
+    }
+  }
+
+  const clickableIds = (humanTurn && k.selectedCardId)
+    ? new Set(opponents.filter(p=>!k.assign[p.id]).map(p=>p.id))
+    : new Set();
+
+  const cardCountById = {}; const cardsById = {};
+  ds.active.forEach(id=>{ const h = ds.hands[id]||[]; cardCountById[id] = h.length; cardsById[id] = h; });
+  const extraCardsById = {};
+  if(k.received.length) extraCardsById[0] = k.received.slice();
+
+  ({seatEls} = renderTable(app, {
+    turnId: ev ? ev.from : undefined,
+    assignInfo: { assignMap: k.assign, clickableIds, onSeatClick: assignToOpponent },
+    handSelect: { selectedCardId: k.selectedCardId, assignedIds, onCardClick: onOwnCardClick },
+    cardCountById, cardsById, extraCardsById, kBacksById: k.backs
+  }));
+
+  // Another player's hand-off: the card flies over — face-up if it lands on
+  // us, face-down if it goes between other players (we see it travel, never
+  // what it is) — then the next hand-off in the round.
+  if(ev && !ev.human && !ds._kTimerPending){
+    ds._kTimerPending = true;
+    const fromSeat = seatEls[ev.from];
+    setTimeout(()=>{
+      const toUs = ev.to===0;
+      const land = ()=>{
+        ds._kTimerPending = false;
+        if(S.dealState===ds && ds._k===k && S.screen==='select'){
+          if(toUs) k.received.push(ev.card);
+          else k.backs[ev.to] = (k.backs[ev.to]||0)+1;
+          k.pos++;
+          render();
+        }
+      };
+      const dest = seatEls[ev.to];
+      if(fromSeat && dest){
+        flyCardAnimation(fromSeat.getBoundingClientRect(), dest.getBoundingClientRect(), ev.card, land, !toUs);
+      } else {
+        land();
+      }
+    }, 550);
+  }
+}
+
+function comboBadgeColor(type){
+  return type==='Rojal fleš' ? 'var(--red)' : 'var(--gold)';
+}
+
+function renderReveal(app){
+  const ds = S.dealState;
+
+  // Reveal everyone's hand one at a time rather than all at once — worst hand
+  // first, winner last, for a bit of suspense. Order and progress are stashed
+  // on the deal state so they survive re-renders of this same screen.
+  if(!ds._revealOrder){
+    // Around the table, in play order — not sorted by how good the hand is.
+    const inResult = new Set(ds.result.map(e=>e.id));
+    ds._revealOrder = (ds.kontraOrder||[]).filter(id=>inResult.has(id));
+    ds.result.forEach(e=>{ if(!ds._revealOrder.includes(e.id)) ds._revealOrder.push(e.id); });
+    ds._revealStep = 0; // nobody shown yet — each reveal, including the first, needs a click
+  }
+  const revealedIds = new Set(ds._revealOrder.slice(0, ds._revealStep));
+  const allRevealed = ds._revealStep >= ds._revealOrder.length;
+
+  const resultById={}; const cardsById={}; const deltaById={}; const cardCountById={}; const kontraIdsById={}; const kBacksById={};
+  ds.result.forEach(e=>{
+    // Shown for every active player, revealed or not, so the still-face-down
+    // seats show their real hand size instead of a hardcoded guess.
+    cardCountById[e.id] = e.adjustedHand.length;
+    kBacksById[e.id] = e.kontraIn.length; // face-down kontra row, same two-row layout as when revealed
+    if(!revealedIds.has(e.id)) return;
+    const foldedSeat = ds.phase==='elimination' && ds._folded && ds._folded.has(e.id);
+    resultById[e.id] = {place:e.place, type: foldedSeat ? null : e.best.type, folded: foldedSeat};
+    if(!foldedSeat){
+      cardsById[e.id] = e.adjustedHand.concat(e.kontraIn);
+      kontraIdsById[e.id] = new Set(e.kontraIn.map(c=>c.id));
+    }
+    const p = S.players.find(pl=>pl.id===e.id);
+    if(ds.phase==='elimination'){
+      if(ds._startTotals && ds._startTotals[e.id]!==undefined){
+        const d = p.total - ds._startTotals[e.id];
+        deltaById[e.id] = { text: (d>0?`+${d}`:`${d}`), color: d>0?'#5fd68a':(d<0?'var(--red)':'#b9d0c5') };
+      }
+    } else {
+      deltaById[e.id] = { text: `+${e.points}`, color: '#5fd68a' };
+    }
+  });
+  let turnId;
+  if(!allRevealed){
+    turnId = ds._revealOrder[ds._revealStep];
+    // Opponents (and the player) flip on their own, one after another — the
+    // human only watches, no tapping needed. Guard against stacking multiple
+    // timers if render() happens to fire again before this one lands.
+    if(!ds._revealTimerPending){
+      ds._revealTimerPending = true;
+      setTimeout(()=>{
+        ds._revealTimerPending = false;
+        if(S.dealState===ds && S.screen==='reveal' && ds._revealStep<ds._revealOrder.length){
+          ds._revealStep++;
+          render();
+        }
+      }, 1100);
+    }
+  }
+  renderTable(app, {centerText:'', resultById, cardsById, deltaById, cardCountById, kontraIdsById, kBacksById, turnId});
+
+  if(!allRevealed){
+    return;
+  }
+
+  // No score panel and no button: the points were handed out at the seats
+  // (the delta chips and the updated totals). The game moves on by itself.
+  if(!ds._autoNextPending){
+    ds._autoNextPending = true;
+    setTimeout(()=>{
+      if(S.dealState===ds && S.screen==='reveal'){ advanceAfterReveal(); render(); }
+    }, 2000);
+  }
+}
+
+function renderElimination(app){
+  doElimination();
+  const cardCountById={}; S.players.forEach(p=>cardCountById[p.id]=0);
+  renderTable(app, {cardCountById});
+  const p=document.createElement('div'); p.className='panel';
+  let html = `<h2>🔥 Rezultat eliminacione faze</h2>`;
+  if(S._potWinners && S._potWinners.length===1){
+    html += `<p><b>${S._potWinners[0].name}</b> je osvojio/la ceo ulog od <b>${S._potAmount}</b> poena.</p>`;
+  } else if(S._potWinners && S._potWinners.length>1){
+    html += `<p>Neko je igrao va-bank sa manje poena od ostalih, pa je ulog podeljen:</p><ul>`;
+    S._potWinners.forEach(w=>{
+      html += `<li><b>${w.name}</b> osvaja <b>${w.amount}</b> poena</li>`;
+    });
+    html += `</ul>`;
+  } else {
+    html += `<p class="muted">Niko nije uložio poene u ovoj fazi — ulog se ne dodeljuje.</p>`;
+  }
+  if(S._eliminatedList && S._eliminatedList.length){
+    html += `<p>Ispod 10 poena, pa ispada iz igre: <span class="elim">${S._eliminatedList.join(', ')}</span></p>`;
+  } else {
+    html += `<p class="muted">Niko nije pao ispod 10 poena u ovoj fazi — svi nastavljaju dalje.</p>`;
+  }
+  p.innerHTML = html;
+  app.appendChild(p);
+
+  // No button: the game moves on by itself after a short pause.
+  clearTimeout(window._elimNextTimer);
+  window._elimNextTimer = setTimeout(()=>{ render(); }, 2000);
+}
+
+function renderWinner(app){
+  const w = determineWinner();
+  const cardCountById={}; S.players.forEach(p=>cardCountById[p.id]=0);
+  renderTable(app, {centerText:`Pobednik: ${w.name}`, cardCountById});
+  const p=document.createElement('div'); p.className='panel winner';
+  p.innerHTML = `
+    <span class="trophy">🏆</span>
+    <div class="wname">${w.name}</div>
+    <p class="muted">pobednik igre Poen Poker sa ${w.total} poena ukupno</p>
+  `;
+  app.appendChild(p);
+  const btn=document.createElement('button');
+  btn.textContent='Nova igra';
+  btn.onclick = ()=>{ S=freshGame(); render(); };
+  app.appendChild(btn);
+}
+
+/* ============ INIT ============ */
+S = freshGame();
+render();
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+</script>
+</body>
+</html>
